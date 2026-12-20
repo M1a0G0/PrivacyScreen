@@ -1,0 +1,16 @@
+/work/
+/outputs/
+/off-logs/
+/build/
+/dist/
+.vs/
+*.exe
+*.pdb
+*.log
+*.jpg
+*.png
+*.zip
+.env*
+*.local.*
+*.user
+*.suo
