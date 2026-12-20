@@ -34,7 +34,7 @@ public static class OffStatus {
         // Request SYNCHRONIZE only. Opening this handle cannot signal the exit event.
         IntPtr ev=OpenEvent(0x100000,false,@"Local\DeskVeil.Switch.v1");
         if(ev==IntPtr.Zero)
-            return Marshal.GetLastWin32Error()==2 ? "未检测到 DeskVeil 运行" : "无法读取运行状态";
+            return Marshal.GetLastWin32Error()==2 ? "未检测到防窥屏运行" : "无法读取运行状态";
         try {
             var monitors=new List<Rect>();
             var layers=new List<Rect>();
@@ -49,7 +49,7 @@ public static class OffStatus {
                 if(pid<=0 || (DwmGetWindowAttribute(h,14,out cloaked,4)==0 && cloaked!=0))return true;
                 try {
                     using(var proc=System.Diagnostics.Process.GetProcessById(pid)) {
-                        if(!String.Equals(proc.ProcessName,"DeskVeil",StringComparison.OrdinalIgnoreCase))return true;
+                        if(!String.Equals(proc.ProcessName,"PrivacyScreen",StringComparison.OrdinalIgnoreCase))return true;
                     }
                 } catch(Exception) {return true;}
                 Rect r;

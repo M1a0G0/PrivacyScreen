@@ -157,22 +157,26 @@ public sealed class Veil : Form
         File.AppendAllText(file,line,new UTF8Encoding(false));
     }
 
+    internal static string PhotoDirectory {
+        get { return Path.GetFullPath(Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "..", "off-photos")); }
+    }
+
     internal static bool ParseOptions(string[] args) {
         if (args.Length == 0) return false;
         if (args.Length == 1 && args[0] == "--camera") return true;
-        throw new ArgumentException("DeskVeil.exe [--status | --camera]");
+        throw new ArgumentException("PrivacyScreen.exe [--status | --camera]");
     }
 
     [STAThread]
     public static void Main(string[] args) {
         try {
             if (args.Length == 1 && args[0] == "--status") {
-                MessageBox.Show(OffStatus.Snapshot(), "DeskVeil");
+                MessageBox.Show(OffStatus.Snapshot(), "防窥屏");
                 return;
             }
             Run(args);
         }
-        catch(Exception ex){MessageBox.Show(ex.Message,"DeskVeil", MessageBoxButtons.OK,MessageBoxIcon.Warning);}
+        catch(Exception ex){MessageBox.Show(ex.Message,"防窥屏", MessageBoxButtons.OK,MessageBoxIcon.Warning);}
     }
     public static void Run(string[] args) {
         bool useCamera = ParseOptions(args);
@@ -188,7 +192,7 @@ public sealed class Veil : Form
             string photoError=null;
             try {
                 if (useCamera) {
-                    string folder = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.DesktopDirectory), "off");
+                    string folder = PhotoDirectory;
                     camera = new ExitC10(folder);
                 }
                 if (prior==0 || context==IntPtr.Zero)

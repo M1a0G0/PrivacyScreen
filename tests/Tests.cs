@@ -19,6 +19,8 @@ internal static class Tests {
     }
 
     static void Main() {
+        var project = Directory.GetParent(AppDomain.CurrentDomain.BaseDirectory.TrimEnd(Path.DirectorySeparatorChar));
+        Check(Veil.PhotoDirectory == Path.Combine(project.FullName, "off-photos"), "workspace photo directory");
         Check(!Veil.ParseOptions(new string[0]), "camera off by default");
         Check(Veil.ParseOptions(new[]{"--camera"}), "explicit camera");
         Check(Rejects(() => Veil.ParseOptions(new[]{"--cam"})), "unknown option");
@@ -34,7 +36,7 @@ internal static class Tests {
         layers.Add(new Rect(0,0,800,600));
         Check(OffStatus.Covered(screens, layers) == 2, "two monitors");
 
-        string dir = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "DeskVeil-" + Guid.NewGuid().ToString("N"));
+        string dir = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "PrivacyScreen-" + Guid.NewGuid().ToString("N"));
         try {
             string file = Path.Combine(dir,"off.log");
             string prev = Path.Combine(dir,"off.previous.log");

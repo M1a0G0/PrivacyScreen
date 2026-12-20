@@ -233,7 +233,7 @@ sealed class ExitC10 : IDisposable {
             ElapsedToSave=clock.ElapsedMilliseconds-begin;
             return null;
         } catch(Exception e) {
-            return "C10 照片保存失败。请检查 FFmpeg 和桌面 off 文件夹。\r\n"+e.Message;
+            return "C10 照片保存失败。请检查 FFmpeg 和项目 off-photos 文件夹。\r\n"+e.Message;
         }
     }
     public void Dispose() {
